@@ -1,6 +1,7 @@
 package zus.model.utility;
 
 import zus.model.Korisnik;
+import zus.model.Planeta_satelit;
 
 import java.sql.*;
 import java.time.LocalDate;
@@ -72,6 +73,49 @@ public class JDBCUtils {
 
     }
 
+    public static List<Planeta_satelit> proveriPlanetu(){
+        List<Planeta_satelit> planete = new ArrayList<>();
+        String query =  "SELECT * " +
+                "FROM planete_sateliti " +
+                "WHERE " +
+                "udaljenost_od_zvezde BETWEEN 100 AND 200 " +
+                "AND najvisa_temp BETWEEN 250 AND 350 " +
+                "AND najniza_temp BETWEEN 150 AND 250 " +
+                "AND (najvisa_temp - najniza_temp) <= 120 " +
+                "AND procenat_kiseonika BETWEEN 15 AND 25 " +
+                "AND uk_procenat BETWEEN 90 AND 99 " +
+                "AND visina_g_polja >= 1000 " +
+                "AND brzina_orbitiranja BETWEEN 25 AND 35 " +
+                "AND broj_umrlih <= 20";
+        try {
+            Statement statement = connection.createStatement();
+            ResultSet resultSet = statement.executeQuery(query);
+            while (resultSet.next()) {
+                int planeta_satelit_id = resultSet.getInt(1);
+                String ime = resultSet.getString(2);
+                String tip = resultSet.getString(3);
+                int udaljenost_od_zvezde = resultSet.getInt(4);
+                int najvisa_temp = resultSet.getInt(5);
+                int najniza_temp = resultSet.getInt(6);
+                int procenat_kiseonika = resultSet.getInt(7);
+                String drugi_gas = resultSet.getString(8);
+                int uk_procenat = resultSet.getInt(9);
+                int visina_g_polja = resultSet.getInt(10);
+                int brzina_orbitiranja = resultSet.getInt(11);
+                int broj_umrlih = resultSet.getInt(12);
+                Planeta_satelit planetaSatelit = new Planeta_satelit(planeta_satelit_id, ime, tip, udaljenost_od_zvezde,
+                        najvisa_temp, najniza_temp, procenat_kiseonika, drugi_gas, uk_procenat, visina_g_polja,
+                        brzina_orbitiranja, broj_umrlih);
+                planete.add(planetaSatelit);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return planete;
+
+    }
+
+
 //    public static List<Korisnik> selectFromKorisnici(String ime, String prezime, String yearOfBirth) {
 //        List<Person> oldPeople = selectAllFromPerson();
 //        Server.SERVER.setPeople(oldPeople);
@@ -114,6 +158,36 @@ public class JDBCUtils {
 
     private JDBCUtils() {
 
+    }
+
+    public static List<Planeta_satelit> selectAllFromPlanete() {
+        List<Planeta_satelit> planete = new ArrayList<>();
+        String query = "select * from planete_sateliti";
+        try {
+            Statement statement = connection.createStatement();
+            ResultSet resultSet = statement.executeQuery(query);
+            while (resultSet.next()) {
+                int planeta_satelit_id = resultSet.getInt(1);
+                String ime = resultSet.getString(2);
+                String tip = resultSet.getString(3);
+                int udaljenost_od_zvezde = resultSet.getInt(4);
+                int najvisa_temp = resultSet.getInt(5);
+                int najniza_temp = resultSet.getInt(6);
+                int procenat_kiseonika = resultSet.getInt(7);
+                String drugi_gas = resultSet.getString(8);
+                int uk_procenat = resultSet.getInt(9);
+                int visina_g_polja = resultSet.getInt(10);
+                int brzina_orbitiranja = resultSet.getInt(11);
+                int broj_umrlih = resultSet.getInt(12);
+                Planeta_satelit planetaSatelit = new Planeta_satelit(planeta_satelit_id, ime, tip, udaljenost_od_zvezde,
+                        najvisa_temp, najniza_temp, procenat_kiseonika, drugi_gas, uk_procenat, visina_g_polja,
+                        brzina_orbitiranja, broj_umrlih);
+                planete.add(planetaSatelit);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return planete;
     }
 
 }

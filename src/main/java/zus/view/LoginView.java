@@ -54,40 +54,9 @@ public class LoginView extends Stage {
         super.setScene(new Scene(root));
     }
 
-//    private GridPane addBox() {
-//        GridPane gridPane = new GridPane();
-//        gridPane.addRow(0, new Label("First name:"), this.tfFirstName);
-//        gridPane.addRow(1, new Label("Last name:"), this.tfLastName);
-//        gridPane.addRow(2, new Label("Date of birth:"), this.dpDateOfBirth);
-//        gridPane.add(this.btAdd, 1, 3);
-//        gridPane.setVgap(10);
-//        gridPane.setHgap(10);
-//        gridPane.setPadding(new Insets(10));
-//        gridPane.setAlignment(Pos.CENTER);
-//        return gridPane;
-//    }
 
     private void addElements(){
-//        gp.addColumn(0, lblRegistracija);
-//        gp.setAlignment(Pos.CENTER);
-//        gp.setHgap(10);
-//        gp.setVgap(10);
-//        gp.setPadding(new Insets(10,0,10,0));
-////        vb.getChildren().addAll(lblime, lblprezime, lbldatum_rodjenja, lblemail, lbladresa, lbllozinka, lblprijava, lblemailprijava, lbllozinkaprijava);
-////        vb.setAlignment(Pos.CENTER_LEFT);
-////        vb1.getChildren().addAll(tfime, tfprezime, dpdatumrodjenja, tfemail, tfadresa, tflozinka, null, tfemailprijava, tflozinkaprijava);
-////        vb1.setAlignment(Pos.CENTER_RIGHT);
-//        gp.addColumn(1, lblime, tfime);
 
-
-//        this.setAlignment(Pos.CENTER);
-//        this.setPadding(new Insets(40,30,40,30));
-//        this.getChildren().addAll( gp, vb);
-
-
-
-
-        // Registracija sekcija
         gp.setAlignment(Pos.CENTER);
         gp.setHgap(10);
         gp.setVgap(10);

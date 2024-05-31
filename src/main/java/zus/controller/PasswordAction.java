@@ -5,7 +5,12 @@ import javafx.event.EventHandler;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import zus.model.Korisnik;
+import zus.model.Planeta_satelit;
+import zus.model.base.Server;
 import zus.model.utility.JDBCUtils;
+import zus.view.MainView;
+
+import java.util.List;
 
 public class PasswordAction implements EventHandler<ActionEvent> {
     private Korisnik korisnik;
@@ -27,7 +32,10 @@ public class PasswordAction implements EventHandler<ActionEvent> {
     public void handle(ActionEvent actionEvent) {
         korisnik = JDBCUtils.proveriKorisnika(email.getText(), lozinka.getText());
         if(korisnik != null){
-            Stage stage = new Stage();
+            Stage stage = new MainView();
+            List<Planeta_satelit> planete = JDBCUtils.proveriPlanetu();
+            Server.SERVER.setPlanete(planete);
+           // System.out.println(planete);
             stage.show();
         }
     }
