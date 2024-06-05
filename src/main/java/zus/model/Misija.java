@@ -1,19 +1,12 @@
 package zus.model;
 
 import java.time.LocalDate;
-
 public class Misija {
-
     private final int misija_id;
-    //kom
     private int istrazivanje_id;
-
     private String naziv;
-
     private LocalDate datum_pocetka;
-
     private LocalDate datum_zavrsetka;
-
     public Misija(int misija_id, int istrazivanje_id, String naziv, LocalDate datum_pocetka, LocalDate datum_zavrsetka) {
         this.misija_id = misija_id;
         this.istrazivanje_id = istrazivanje_id;

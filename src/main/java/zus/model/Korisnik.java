@@ -1,24 +1,14 @@
 package zus.model;
 
 import java.time.LocalDate;
-
-
 public class Korisnik {
-
     private final int korisnik_id;
-
     private String ime;
-
     private String prezime;
-
     private LocalDate datum_rodjenja;
-
     private String email;
-
     private String adresa;
-
     private String lozinka;
-
     public Korisnik(int korisnik_id, String ime, String prezime, LocalDate datum_rodjenja, String email, String adresa, String lozinka) {
         this.korisnik_id = korisnik_id;
         this.ime = ime;

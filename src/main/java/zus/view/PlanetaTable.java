@@ -5,27 +5,26 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 
-import zus.model.Misija;
-import zus.model.Planeta_satelit;
+import zus.model.PlanetaMisija;
 
 import java.util.List;
 
-public class PlanetaTable extends TableView<Planeta_satelit> {
-    public PlanetaTable(List<Planeta_satelit> values) {
+public class PlanetaTable extends TableView<PlanetaMisija> {
+    public PlanetaTable(List<PlanetaMisija> values) {
         super(FXCollections.observableArrayList(values));
 
-        TableColumn<Planeta_satelit, String> tcime = new TableColumn<>("Ime");
-        TableColumn<Planeta_satelit, String> tctip = new TableColumn<>("Tip");
-        TableColumn<Planeta_satelit, Integer> tcudaljenost = new TableColumn<>("Udaljenost od zvezde");
-        TableColumn<Planeta_satelit, Integer> tcnajvisa_temp = new TableColumn<>("Najvisa temp");
-        TableColumn<Planeta_satelit, Integer> tcnajniza_temp = new TableColumn<>("Najniza temp");
-        TableColumn<Planeta_satelit, Integer> tcprocenat_kis = new TableColumn<>("Procenat kiseonika");
-        TableColumn<Planeta_satelit, String> tcdrugi_gas = new TableColumn<>("Drugi gas");
-        TableColumn<Planeta_satelit, Integer> tcuk = new TableColumn<>("Ukupno");
-        TableColumn<Planeta_satelit, Integer> tcvisina = new TableColumn<>("Visina gravitacionog polja");
-        TableColumn<Planeta_satelit, Integer> tcbrzina = new TableColumn<>("Brzina orbitiranja");
-        TableColumn<Planeta_satelit, Integer> tcbr = new TableColumn<>("Broj umrlih");
-        //TableColumn<Misija, String> tcnaziv = new TableColumn<>("Naziv misije");
+        TableColumn<PlanetaMisija, String> tcime = new TableColumn<>("Ime");
+        TableColumn<PlanetaMisija, String> tctip = new TableColumn<>("Tip");
+        TableColumn<PlanetaMisija, Integer> tcudaljenost = new TableColumn<>("Udaljenost od zvezde");
+        TableColumn<PlanetaMisija, Integer> tcnajvisa_temp = new TableColumn<>("Najvisa temp");
+        TableColumn<PlanetaMisija, Integer> tcnajniza_temp = new TableColumn<>("Najniza temp");
+        TableColumn<PlanetaMisija, Integer> tcprocenat_kis = new TableColumn<>("Procenat kiseonika");
+        TableColumn<PlanetaMisija, String> tcdrugi_gas = new TableColumn<>("Drugi gas");
+        TableColumn<PlanetaMisija, Integer> tcuk = new TableColumn<>("Ukupno");
+        TableColumn<PlanetaMisija, Integer> tcvisina = new TableColumn<>("Visina gravitacionog polja");
+        TableColumn<PlanetaMisija, Integer> tcbrzina = new TableColumn<>("Brzina orbitiranja");
+        TableColumn<PlanetaMisija, Integer> tcbr = new TableColumn<>("Broj umrlih");
+        TableColumn<PlanetaMisija, String> tcnaziv = new TableColumn<>("Naziv misije");
 
         tcime.setCellValueFactory(new PropertyValueFactory<>("ime"));
         tctip.setCellValueFactory(new PropertyValueFactory<>("tip"));
@@ -38,8 +37,7 @@ public class PlanetaTable extends TableView<Planeta_satelit> {
         tcvisina.setCellValueFactory(new PropertyValueFactory<>("visina_g_polja"));
         tcbrzina.setCellValueFactory(new PropertyValueFactory<>("brzina_orbitiranja"));
         tcbr.setCellValueFactory(new PropertyValueFactory<>("broj_umrlih"));
-        //tcnaziv.setCellValueFactory(new PropertyValueFactory<>("naziv"));
-
+        tcnaziv.setCellValueFactory(new PropertyValueFactory<>("nazivMisije"));
 
         super.getColumns().add(tcime);
         super.getColumns().add(tctip);
@@ -52,7 +50,6 @@ public class PlanetaTable extends TableView<Planeta_satelit> {
         super.getColumns().add(tcvisina);
         super.getColumns().add(tcbrzina);
         super.getColumns().add(tcbr);
-
-        //super.getColumns().add(tcnaziv);
+        super.getColumns().add(tcnaziv);
     }
 }

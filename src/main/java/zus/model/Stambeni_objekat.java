@@ -1,13 +1,9 @@
 package zus.model;
 
 public class Stambeni_objekat {
-
     private final int objekat_id;
-    //adsasdasdasd
     private int planeta_satelit_idd;
-
     private String naziv;
-
     private int kapacitet;
 
     public Stambeni_objekat(int objekat_id, int planeta_satelit_idd, String naziv, int kapacitet) {
@@ -43,5 +39,10 @@ public class Stambeni_objekat {
 
     public void setKapacitet(int kapacitet) {
         this.kapacitet = kapacitet;
+    }
+
+    @Override
+    public String toString() {
+        return naziv + " kapacitet " + kapacitet;
     }
 }

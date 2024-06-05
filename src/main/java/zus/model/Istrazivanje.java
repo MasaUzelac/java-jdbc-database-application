@@ -3,11 +3,8 @@ package zus.model;
 import java.time.LocalDate;
 
 public class Istrazivanje {
-
     private final int istrazivanje_id;
-
     private LocalDate datum;
-    //komentar
     private int planeta_satelit_id;
 
     public Istrazivanje(int istrazivanje_id, LocalDate datum, int planeta_satelit_id) {

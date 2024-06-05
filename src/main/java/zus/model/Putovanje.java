@@ -4,23 +4,19 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 public class Putovanje {
-
     private final int putovanje_id;
-    //
     private int korisnik_idd;
-    //
-    private int destinacija;
-
+    private int destinacija; //id planete
+    private int stambeni_objekat_idd;
     private String prevozno_sredstvo;
-
     private LocalDate datum_polaska;
-
     private LocalTime vreme;
 
-    public Putovanje(int putovanje_id, int korisnik_idd, int destinacija, String prevozno_sredstvo, LocalDate datum_polaska,
-                     LocalTime vreme) {
+    public Putovanje(int putovanje_id, int korisnik_idd, int destinacija, int stambeni_objekat_idd,
+                     String prevozno_sredstvo, LocalDate datum_polaska, LocalTime vreme) {
         this.putovanje_id = putovanje_id;
         this.korisnik_idd = korisnik_idd;
+        this.stambeni_objekat_idd = stambeni_objekat_idd;
         this.destinacija = destinacija;
         this.prevozno_sredstvo = prevozno_sredstvo;
         this.datum_polaska = datum_polaska;
@@ -45,6 +41,14 @@ public class Putovanje {
 
     public void setDestinacija(int destinacija) {
         this.destinacija = destinacija;
+    }
+
+    public int getStambeni_objekat_idd() {
+        return stambeni_objekat_idd;
+    }
+
+    public void setStambeni_objekat_idd(int stambeni_objekat_idd) {
+        this.stambeni_objekat_idd = stambeni_objekat_idd;
     }
 
     public String getPrevozno_sredstvo() {

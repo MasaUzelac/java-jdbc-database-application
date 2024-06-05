@@ -7,17 +7,15 @@ import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import zus.controller.AddControl;
+import zus.controller.RegistracijaAction;
 import zus.controller.PasswordAction;
 
 
 public class LoginView extends Stage {
     private final GridPane root = new GridPane();
-
     private Label lblRegistracija = new Label("Registracija");
     private GridPane gp = new GridPane();
     private Label lblime = new Label("Ime");
@@ -29,7 +27,6 @@ public class LoginView extends Stage {
     private Label lblprijava = new Label("Prijava");
     private Label lblemailprijava = new Label("Email");
     private Label lbllozinkaprijava = new Label("Lozinka");
-
     private TextField tfime = new TextField();
     private TextField tfprezime = new TextField();
     private DatePicker dpdatumrodjenja = new DatePicker();
@@ -38,24 +35,21 @@ public class LoginView extends Stage {
     private TextField tflozinka = new TextField();
     private TextField tfemailprijava = new TextField();
     private TextField tflozinkaprijava = new TextField();
-
     private Button btnprijava = new Button("Prijava");
     private Button btnregistracija = new Button("Registracija");
-
     private VBox vb = new VBox(15);
     private VBox vb1 = new VBox(15);
-
     public LoginView(){
         addElements();
 
-        btnregistracija.setOnAction(new AddControl(tfime, tfprezime, dpdatumrodjenja, tfemail, tfadresa, tflozinka));
+        btnregistracija.setOnAction(new RegistracijaAction(tfime, tfprezime, dpdatumrodjenja, tfemail, tfadresa, tflozinka));
         btnprijava.setOnAction(new PasswordAction(tfemailprijava, tflozinkaprijava));
 
         super.setScene(new Scene(root));
     }
-
-
     private void addElements(){
+        btnprijava.setStyle("-fx-background-color: pink; -fx-text-fill: white;");
+        btnregistracija.setStyle("-fx-background-color: pink; -fx-text-fill: white;");
 
         gp.setAlignment(Pos.CENTER);
         gp.setHgap(10);
@@ -77,7 +71,6 @@ public class LoginView extends Stage {
         gp.add(tflozinka, 1, 6);
         gp.add(btnregistracija, 1, 7);
 
-        // Prijava sekcija
         GridPane gpPrijava = new GridPane();
         gpPrijava.setAlignment(Pos.CENTER);
         gpPrijava.setHgap(10);
@@ -97,7 +90,5 @@ public class LoginView extends Stage {
         root.setAlignment(Pos.CENTER);
         root.setPadding(new Insets(40, 30, 40, 30));
         root.getChildren().add(vb);
-
-   }
-
+    }
 }
