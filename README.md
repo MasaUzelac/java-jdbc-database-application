@@ -1,1 +1,20 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-24ddc0f5d75046c5622901739e7c5dd533143b0c8e959d652212380cedb1ea36.svg)](https://classroom.github.com/a/z6dJmnng)
+# ZUS Database Application
+
+Java JDBC application connected to a local SQL database for managing habitable planets, housing units, and interplanetary travel data.
+
+## Features
+
+- User registration and login
+- Planet and satellite selection
+- Housing unit purchase flow
+- Travel scheduling
+- Purchase overview
+- JDBC connection to a local SQL database
+
+## Tech Stack
+
+- Java
+- JDBC
+- SQL
+- Local database server
+- Java GUI
